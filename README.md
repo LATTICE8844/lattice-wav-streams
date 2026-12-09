@@ -17,6 +17,14 @@ deployment configuration, presentation code, design, audio decoder or waveform.
 
 Public checksums: `integrity.json`. Audio: `v1/NAME.wav`.
 
+This deployment group contains OUT_THE_BASEMENT, DRAG_ME and WOUNDED_HEALER
+(424,730,448 bytes). The other four originals are published independently in
+`LATTICE8844/lattice-wav-streams-b`. Smaller publication artifacts stay within
+the Pages deployment time limit; the original samples and full WAV files are
+unchanged. When the repository selection variable changes, commit its new
+selection here as well: Pages deployment identities include the source commit,
+so reusing a source SHA for different artifacts is not a fresh publication.
+
 References:
 - https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 - https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
