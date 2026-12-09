@@ -5,6 +5,7 @@ builder and the already approved source hashes. No audio conversion is involved.
 """
 import hashlib
 import json
+import os
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urljoin
@@ -17,7 +18,11 @@ def build():
     folder = output / "v1"
     folder.mkdir(parents=True, exist_ok=True)
     receipts = []
+    selected = {name.strip() for name in os.environ.get("WAV_TRACKS", "").split(",") if name.strip()}
+    assert selected <= manifest["tracks"].keys(), "Unknown original track selection"
     for name, track in manifest["tracks"].items():
+        if selected and name not in selected:
+            continue
         path = folder / (name + ".wav")
         temporary = path.with_suffix(".partial")
         digest = hashlib.sha256()

@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      tracks:
+        description: Comma-separated original track names; blank uses repository selection
+        type: string
 permissions:
   contents: read
   pages: write
@@ -13,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      WAV_TRACKS: ${{ github.event.inputs.tracks || vars.WAV_TRACKS }}
     steps:
       - uses: actions/checkout@v4
       - name: Assemble and verify all seven exact original WAVs
